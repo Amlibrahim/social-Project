@@ -1,0 +1,95 @@
+<div class="container py-4">
+   <!--  infinite scroll -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+           
+  
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Add New Post </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="closeBtn"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-control mb-3" placeholder="write here ..." [(ngModel)]="content">
+          <input type="file" class="form-control mb-3" (change)="changeImage($event)">
+          <button type="button" class="btn btn-primary w-100" (click)="CreatePost()" type="submit">Post</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+            <div class="bg-white p-3 rounded-3 mb-3">
+<input type="text" class="form-control input-group-lg rounded-4" placeholder="Whats Your Mind ..." readonly data-bs-toggle="modal" data-bs-target="#exampleModal" >
+            </div>
+<div class="row justify-content-center">
+@for (post of PostList(); track post.id) {
+    <div class="col-lg-12 mb-3">
+        <div class="p-3 bg-white rounded-3 d-flex flex-column gap-2">
+    
+    <div class="header d-flex justify-content-between">
+    <div class=" d-inline-flex">
+        <div class="avator_img me-3 border">
+            <img [src]="post.user.photo" class="img-fluid  ">
+        </div>
+        <div>
+            <h5 class="h6 fw-bold text-capitalize mb-1 cs" [routerLink]="['/profile' , post.user._id]">{{post.user.name}}</h5>
+            <span class="text-muted text-capitalize">{{post.createdAt  | date:'hh:mm a'}}</span>
+        </div>
+    </div> <!-- 1 -->
+    <div>
+        <i class="fa-solid fa-ellipsis cs"></i>
+    </div>
+    </div> <!-- 1 -->
+    <p class="m-0 cs" *ngIf="post.body" [routerLink]="['/detailsPost',post._id]">{{post.body}}</p>
+    <div class="w-100 cs" *ngIf="post.image" [routerLink]="['/detailsPost' ,post._id]">
+        <img [src]="post.image" class="img-fluid w-100 rounded-3">
+    </div>
+    @if(post.comments.length > 1){
+        <div #showComment class="text-primary d-inline-block align-self-start cs" >
+            Show Comments
+        </div>
+        <div >
+            @defer ( on interaction(showComment)) {
+                <app-comments [PostId]="post.id"></app-comments>
+            }
+            @loading {
+                <p class="text-center">Loading .....</p>
+            }
+        </div>
+    }
+    
+   
+        </div>
+    </div>
+}
+    </div>
+    <nav *ngIf="paginationInfo()">
+        <ul class="pagination justify-content-center">
+      
+          <!-- السابق -->
+          <li class="page-item" [class.disabled]="currentPage() === 1">
+            <a class="page-link" (click)="getallPosts(currentPage() - 1)">Prev</a>
+          </li>
+      
+          <!-- أرقام الصفحات -->
+          <li 
+            *ngFor="let page of getPages()" 
+            class="page-item cs" 
+            [class.active]="page === currentPage()">
+            <a class="page-link" (click)="getallPosts(page)" >{{ page }}</a>
+          </li>
+      
+          <!-- التالي -->
+          <li class="page-item" [class.disabled]="currentPage() === paginationInfo()?.numberOfPages">
+            <a class="page-link" (click)="getallPosts(currentPage() + 1)">Next</a>
+          </li>
+      
+        </ul>
+      </nav>
+      
+</div>
+</div>
+</div>

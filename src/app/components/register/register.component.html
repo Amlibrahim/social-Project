@@ -1,0 +1,93 @@
+<div class="container py-4">
+    <div class="row justify-content-center">
+<div class="col-lg-7">
+    <h1 class=" text-capitalize h2 mb-3 text-primary text-center fw-bold">Register</h1>
+  <div class="bg-white border rounded-2 p-3 shadow-lg">
+    <form [formGroup]="RegisterForm" (ngSubmit)="RegisterSubmit()" >
+        <div class="mb-2">
+            <label class="mb-2">Name  <span class="text-danger">*</span></label>
+            <input type="text" class="form-control mb-1" placeholder="Plz Enter Name " formControlName="name" 
+            [ngClass]="{'is-invalid': RegisterForm.get('name')?.errors &&(RegisterForm.get('name')?.touched || RegisterForm.get('name')?.dirty )  , 'is-valid' : !RegisterForm.get('name')?.errors && (RegisterForm.get('name')?.touched || RegisterForm.get('name')?.dirty)}"
+            >
+            @if(RegisterForm.get('name')?.errors  && (RegisterForm.get('name')?.touched || RegisterForm.get('name')?.dirty)){
+                @if(RegisterForm.get('name')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                }
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Email Address <span class="text-danger">*</span> </label>
+            <input type="email" class="form-control mb-1" placeholder="Plz Enter Email "   formControlName="email" 
+            [ngClass]="{'is-invalid': RegisterForm.get('email')?.errors &&(RegisterForm.get('email')?.touched || RegisterForm.get('email')?.dirty )  , 'is-valid' : !RegisterForm.get('email')?.errors && (RegisterForm.get('email')?.touched || RegisterForm.get('email')?.dirty)}">
+            @if(RegisterForm.get('email')?.errors  && (RegisterForm.get('email')?.touched || RegisterForm.get('email')?.dirty)){
+                @if(RegisterForm.get('email')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                @else if (RegisterForm.get('email')?.getError('email')) {
+                <p class="text-danger small text-capitalize"> invalid email</p>
+                }
+                
+                
+                }
+                
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Password  <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Plz Enter password " formControlName="password"  
+            [ngClass]="{'is-invalid': RegisterForm.get('password')?.errors &&(RegisterForm.get('password')?.touched || RegisterForm.get('password')?.dirty )  , 'is-valid' : !RegisterForm.get('password')?.errors && (RegisterForm.get('password')?.touched || RegisterForm.get('password')?.dirty)}">
+            @if(RegisterForm.get('password')?.errors  && (RegisterForm.get('password')?.touched || RegisterForm.get('password')?.dirty)){
+                @if(RegisterForm.get('password')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                @else if (RegisterForm.get('password')?.getError('pattern')) {
+                <p class="text-danger small text-capitalize"> 
+                    Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character.
+
+                </p>
+                }
+                
+                
+                }
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Re_password  </label>
+            <input type="password" class="form-control" placeholder="Plz Enter Repassword " formControlName="rePassword"
+            [ngClass]="{'is-invalid': RegisterForm.getError('mismatch') && RegisterForm.get('rePassword')?.touched  , 'is-valid' : !RegisterForm.getError('mismatch') && RegisterForm.get('rePassword')?.touched}">
+            @if (RegisterForm.getError('mismatch') && RegisterForm.get('rePassword')?.touched) {
+                <p class="text-danger mb-0 text-capitalize"><small> Password confirmation is incorrect</small></p>
+                }
+                
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Date  <span class="text-danger">*</span></label>
+            <input type="date" class="form-control mb-1" placeholder="Plz Enter Repassword " formControlName="dateOfBirth"
+            [ngClass]="{'is-invalid': RegisterForm.get('dateOfBirth')?.errors &&(RegisterForm.get('dateOfBirth')?.touched || RegisterForm.get('dateOfBirth')?.dirty )  , 'is-valid' : !RegisterForm.get('dateOfBirth')?.errors && (RegisterForm.get('dateOfBirth')?.touched || RegisterForm.get('dateOfBirth')?.dirty)}"
+            >
+            @if(RegisterForm.get('dateOfBirth')?.errors  && (RegisterForm.get('dateOfBirth')?.touched || RegisterForm.get('dateOfBirth')?.dirty)){
+                @if(RegisterForm.get('dateOfBirth')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                }
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Gender  <span class="text-danger">*</span></label>
+          <div class="d-flex mb-1">
+           <div class="d-inline-flex align-items-center me-4">
+            <input type="radio" id="Male" name="gender" value="male" formControlName="gender">
+            <label for="Male" class="mb-0 ms-2">Male</label>
+           </div>
+            <div class="d-inline-flex align-items-center ">
+                <input type="radio" id="Female" name="gender" value="female" formControlName="gender">
+            <label for="Female" class="mb-0 ms-2">Female</label>
+            </div>
+          </div>
+          
+        </div>
+        <div class="mb-2">
+           <button class="btn btn-primary w-100" type="submit">Register</button>
+        </div>
+       </form>
+  </div>
+</div>
+    </div>
+</div>

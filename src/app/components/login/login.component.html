@@ -1,0 +1,53 @@
+<div class="container py-4">
+    <div class="row justify-content-center">
+<div class="col-lg-5">
+    <h1 class=" text-capitalize h2 mb-3 text-primary text-center fw-bold">Login</h1>
+  <div class="bg-white border rounded-2 p-4 shadow-lg">
+    <form [formGroup]="LoginForm" (ngSubmit)="LoginSubmit()" >
+       
+        <div class="mb-2">
+            <label class="mb-2">Email Address <span class="text-danger">*</span> </label>
+            <input type="email" class="form-control mb-1" placeholder="Plz Enter Email "   formControlName="email" 
+            [ngClass]="{'is-invalid': LoginForm.get('email')?.errors &&(LoginForm.get('email')?.touched || LoginForm.get('email')?.dirty )  , 'is-valid' : !LoginForm.get('email')?.errors && (LoginForm.get('email')?.touched || LoginForm.get('email')?.dirty)}">
+            @if(LoginForm.get('email')?.errors  && (LoginForm.get('email')?.touched || LoginForm.get('email')?.dirty)){
+                @if(LoginForm.get('email')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                @else if (LoginForm.get('email')?.getError('email')) {
+                <p class="text-danger small text-capitalize"> invalid email</p>
+                }
+                
+                
+                }
+                
+        </div>
+        <div class="mb-2">
+            <label class="mb-2">Password  <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Plz Enter password " formControlName="password"  
+            [ngClass]="{'is-invalid': LoginForm.get('password')?.errors &&(LoginForm.get('password')?.touched || LoginForm.get('password')?.dirty )  , 'is-valid' : !LoginForm.get('password')?.errors && (LoginForm.get('password')?.touched || LoginForm.get('password')?.dirty)}">
+            @if(LoginForm.get('password')?.errors  && (LoginForm.get('password')?.touched || LoginForm.get('password')?.dirty)){
+                @if(LoginForm.get('password')?.getError('required')){
+                <p class="text-danger small text-capitalize"> This field is required</p>
+                }
+                @else if (LoginForm.get('password')?.getError('pattern')) {
+                <p class="text-danger small text-capitalize"> 
+                    Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character.
+
+                </p>
+                }
+                
+                
+                }
+        </div>
+       
+
+       
+        <div class="mb-2 mt-1">
+           <button class="btn btn-primary w-100" type="submit">Login</button>
+        </div>
+        <p class="mt-3 mb-0">Dont Have Accout <span class="d-inline-block mx-2 text-primary cs" routerLink="/register">Register Now </span></p>
+       </form>
+  </div>
+</div>
+    </div>
+</div>

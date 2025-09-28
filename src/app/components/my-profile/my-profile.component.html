@@ -1,0 +1,139 @@
+
+<div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-center w-100" id="exampleModalLabel">Choose profile picture</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="closeBtn2"></button>
+        </div>
+        <div class="modal-body">
+            <img *ngIf="imageUrl" [src]="imageUrl" alt="Selected Image" width="200" height="200" class="rounded-circle mx-auto mb-3 d-block" >
+           <div>
+            <label for="file-upload" class="custom-file-upload">
+                <i class="fa-solid fa-cloud-arrow-up d-inline-block mx-2"></i>
+                 Upload image
+            </label>
+            <input type="file" class="form-control mb-3" (change)="SetProfileImage($event)" accept="image/*" id="file-upload" for="file-upload" >
+           </div>
+            <button type="submit" class="btn btn-primary w-100" (click)="uploadImgProfile()">Save</button>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+<div class="banner">
+<div class="container h-100 d-flex align-items-center">
+<div class="d-flex align-items-center">
+    <div class="img-user position-relative">
+        <img [src]="dataUser.photo" class="img-fluid rounded-circle h-100">
+        <span class="position-absolute end-0 bottom-0 btn_upload" data-bs-toggle="modal" data-bs-target="#exampleModal2"><i class="fa-solid fa-camera-retro"></i></span>
+    </div>
+    
+    <h1 class="text-white text-capitalize h2 ms-3">{{dataUser.name}}</h1>
+</div>
+</div>
+</div>
+<div class="container py-4">
+    <!--  infinite scroll -->
+     <div class="row justify-content-center0 content-wrapper">
+        <div class="col-lg-3 sidebar"  appStickySidebar [topSpacing]="30">
+            <div class="bg-white p-3 rounded-3 mb-3">
+                <p class="text-secondary my-2 cs" routerLink="/ResetPass">Change Password</p>
+            </div>
+            
+            <div class="bg-white p-3 rounded-3">
+               
+<ul class="m-0 list-unstyled">
+    
+    <li class="text-capitalize border-bottom py-2">
+        <i class="fa-regular fa-user text-primary d-inline-block me-2"></i> {{dataUser.name}}
+    </li>
+    <li class="text-capitalize border-bottom py-2">
+        <i class="fa-solid fa-calendar text-primary d-inline-block me-2"></i> {{dataUser.dateOfBirth}}
+    </li>
+    <li class="text-capitalize  py-2">
+        <i class="fa-solid fa-envelope text-primary d-inline-block me-2"></i> {{dataUser.email}}
+    </li>
+</ul>
+
+            </div>
+        </div>
+         <div class="col-lg-6 main-content"  appStickySidebar [topSpacing]="30">
+        
+<div class="bg-white p-3 rounded-3 mb-3">
+    <input type="text" class="form-control input-group-lg rounded-4" placeholder="What's on your mind?" readonly data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="openModal()">
+  </div>
+  
+  <!-- Modal for Create/Edit Post -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{ isEdit ? 'Edit Post' : 'Add New Post' }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="closeBtn"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-control mb-3" placeholder="Write here ..." [(ngModel)]="content">
+          <input type="file" class="form-control mb-3" (change)="changeImage($event)">
+          <button type="button" class="btn btn-primary w-100" (click)="submitPost()">
+            {{ isEdit ? 'Update' : 'Post Now' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+ 
+  
+ <div class="row justify-content-center">
+ @for (post of MyPostList(); track post.id) {
+     <div class="col-lg-12 mb-3">
+         <div class="p-3 bg-white rounded-3 d-flex flex-column gap-2">
+     
+     <div class="header d-flex justify-content-between">
+     <div class=" d-inline-flex">
+         <div class="avator_img me-3 border">
+             <img [src]="post.user.photo" class="img-fluid  ">
+         </div>
+         <div>
+             <h5 class="h6 fw-bold text-capitalize mb-1 cs">{{post.user.name}}</h5>
+             <span class="text-muted text-capitalize">{{post.createdAt  | date:'hh:mm a'}}</span>
+         </div>
+     </div> <!-- 1 -->
+     <div>
+        <!--  <span class="cs d-inline-block mx-3 " (click)="EditPost(post.id)"  (>Edit </span> -->
+         <span class="cs d-inline-block mx-3 "  data-bs-toggle="modal" data-bs-target="#exampleModal"  (click)="openModal(post)">Edit </span>
+          <span class="cs text-danger" (click)="DeletePost(post.id)">Delete</span>
+     </div>
+     </div> <!-- 1 -->
+     <p class="m-0 cs" *ngIf="post.body" [routerLink]="['/detailsPost',post._id]">{{post.body}}</p>
+     <div class="w-100 cs" *ngIf="post.image" [routerLink]="['/detailsPost' ,post._id]">
+         <img [src]="post.image" class="img-fluid w-100 rounded-3">
+     </div>
+        <div #showComment class="text-primary d-inline-block align-self-start cs" >
+            Show Comments
+        </div>
+        <div >
+            @defer ( on interaction(showComment)) {
+                <app-comments [PostId]="post.id"></app-comments>
+            }
+            @loading {
+                <p class="text-center">Loading .....</p>
+            }
+        </div>
+    
+         </div>
+     </div>
+ }
+ @empty {
+    <div class="col-12">
+        <div class="alert alert-info text-capitalize text-text " role="alert">
+            no fount posts
+          </div>
+    </div>
+   
+ }
+     </div>
+ </div>
+ </div>
+ </div>

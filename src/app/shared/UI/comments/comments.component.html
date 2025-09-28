@@ -1,0 +1,43 @@
+
+<div class="content_comment">
+    <!-- add comment -->
+<!-- <form  [formGroup]="CommentForm" (ngSubmit)="CreateComment()">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Add Comment ..." formControlName="content">
+        <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </div>
+</form> -->
+<form  [formGroup]="CommentForm" (ngSubmit)="PostComment()">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Add Comment ..." formControlName="content">
+        <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </div>
+</form>
+
+    @for (comment of commentList(); track comment._id) {
+    <div class="rounded-3 bg-light border p-2 s_comment mb-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-inline-flex align-items-center">
+                <div class="avator_img border me-2">
+                    <img [src]="comment.commentCreator.photo" class="img-fluid" (error)="setDefaultImage($event)">
+                </div>
+                <h3 class="h6 text-capitalize me-2 mb-0 fw-medium">{{comment.commentCreator.name}}</h3>
+                <span class="text-muted text-capitalize"><small>{{comment.createdAt}}</small></span>
+            </div>
+            <!-- if(user !== null && user.id == post.author.id){ -->
+             @if(userId == comment.commentCreator._id ){
+                <div>
+                    <span class="cs d-inline-block mx-3" (click)="EditComment(comment)">Edit</span>
+                <span class="cs align-self-end" (click)="DeleteComment(comment._id)">Delete</span>
+                </div>
+             }
+                
+        </div>
+        <p class="mb-0"><small>{{comment.content}}</small></p>
+    </div>
+    }
+</div>

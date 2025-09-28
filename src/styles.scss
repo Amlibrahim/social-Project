@@ -1,0 +1,76 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'ngx-toastr/toastr';
+@import '../src/assets/css/custom-bootstrap.scss' ;
+body{
+    background-color: #eee;
+    font-family: "Jost", serif;
+  font-optical-sizing: auto;
+}
+.cs{
+    cursor: pointer;
+}
+.content_comment{
+    overflow-y: scroll;height: 300px;
+}
+.avator_img{
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    img{
+        object-fit: cover;width: 100%;height: 100%;
+    }
+}
+
+.cs{
+    cursor: pointer;
+}
+
+.s_comment .avator_img{
+    width: 35px !important;
+    height: 35px !important;
+}
+
+.router-link-active{
+    border-bottom: 3px solid #004181;
+    color : #004181;
+    border-radius: 0 !important;
+}
+
+.banner {
+    width: 100%;
+    height: 170px;
+    background: #004181;
+}
+
+.img-user.position-relative {
+    width: 130px;
+    background: 100px;
+    background: #eee;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid #8194a6;
+}
+
+.btn_upload{
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex
+;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: #004181;
+    border: 2px solid #8194a6;
+    cursor: pointer;
+}
+
+@include respond-above(lg){
+  /*  body{
+    background-color: red;
+   } */
+}
